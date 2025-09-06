@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Viagem</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      padding: 5px;
+      margin-top: 5px;
+      width: 200px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 8px 15px;
+      cursor: pointer;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-weight: bold;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <h2>Calculadora de Gastos de Viagem</h2>
+
+  <form id="formViagem">
+    <label>Preço da diária do hotel (R$):</label>
+    <input type="number" id="diaria" step="0.01" required>
+
+    <label>Número de noites de hospedagem:</label>
+    <input type="number" id="noites" required>
+
+    <label>Custo médio diário com alimentação (R$):</label>
+    <input type="number" id="alimentacao" step="0.01" required>
+
+    <button type="button" onclick="calcularGastos()">Calcular Gastos</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    // formatador de moeda BRL
+    const formatoMoeda = new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
+
+    function calcularGastos() {
+      const diaria = parseFloat(document.getElementById("diaria").value);
+      const noites = parseInt(document.getElementById("noites").value);
+      const alimentacao = parseFloat(document.getElementById("alimentacao").value);
+
+      if (isNaN(diaria) || isNaN(noites) || isNaN(alimentacao) || noites <= 0) {
+        alert("Preencha todos os campos corretamente!");
+        return;
+      }
+
+      const custoHospedagem = diaria * noites;
+      const custoAlimentacao = alimentacao * noites;
+      const custoTotal = custoHospedagem + custoAlimentacao;
+
+      document.getElementById("resultado").innerHTML = `
+        Custo com Hospedagem: ${formatoMoeda.format(custoHospedagem)} <br>
+        Custo com Alimentação: ${formatoMoeda.format(custoAlimentacao)} <br>
+        Custo Total da Viagem: ${formatoMoeda.format(custoTotal)}
+      `;
+    }
+  </script>
+</body>
+</html>
